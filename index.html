@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Galerie de Produits</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #111111;
+      --card-bg: #f1f1f1;
+    }
+
+    body.dark {
+      --bg-color: #1e1e1e;
+      --text-color: #ffffff;
+      --card-bg: #2c2c2c;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: background-color 0.4s, color 0.4s;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 10px;
+      right: 280px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 10px;
+      border-radius: 50%;
+      transition: background 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    .theme-toggle svg {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      fill: var(--text-color);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    body:not(.dark) #iconSun {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    body.dark #iconMoon {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 100px 20px 40px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 300px;
+      overflow: hidden;
+      transition: transform 0.3s, background-color 0.4s;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+
+    .card:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .card:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bouton de thème -->
+  <button class="theme-toggle" id="toggleTheme" aria-label="Changer le thème">
+    <!-- Icône soleil -->
+    <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <path d="M12 4.5a1 1 0 0 1 1-1h0a1 1 0 0 1 1 1V6a1 1 0 0 1-2 0V4.5zM12 18a1 1 0 0 1 1 1v1.5a1 1 0 0 1-2 0V19a1 1 0 0 1 1-1zM6.34 6.34a1 1 0 0 1 1.41 0L9 7.59a1 1 0 1 1-1.41 1.41L6.34 7.75a1 1 0 0 1 0-1.41zM17.66 17.66a1 1 0 0 1 1.41 0h0a1 1 0 0 1 0 1.41L17.66 20a1 1 0 1 1-1.41-1.41l1.41-1.41zM4.5 12a1 1 0 0 1 1-1H6a1 1 0 1 1 0 2h-.5a1 1 0 0 1-1-1zM18 12a1 1 0 0 1 1-1h.5a1 1 0 0 1 0 2H19a1 1 0 0 1-1-1zM6.34 17.66a1 1 0 0 1 1.41 0l1.25 1.25a1 1 0 1 1-1.41 1.41L6.34 19.07a1 1 0 0 1 0-1.41zM17.66 6.34a1 1 0 0 1 1.41 1.41L17.82 9a1 1 0 0 1-1.41-1.41l1.25-1.25zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/>
+    </svg>
+
+    <!-- Icône lune -->
+    <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <path d="M21 12.79A9 9 0 0 1 11.21 3a7 7 0 1 0 9.79 9.79z"/>
+    </svg>
+  </button>
+
+  <!-- Galerie de cartes -->
+  <div class="container">
+    <div class="card">
+      <img src="Images/Airpods Pro Tws.jpg" alt="Produit 1">
+      <div class="card-content">
+        <h3>Produit 1</h3>
+        <p>Un excellent produit à découvrir.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="Images/Amazing Colors Apple Silicone Case for iPhones.jpg" alt="Produit 2">
+      <div class="card-content">
+        <h3>Produit 2</h3>
+        <p>Qualité, élégance et style réunis.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="Images/More Sustainable Mobile Accessories - Le Cord - Conscious Tech ♻.jpg" alt="Produit 3">
+      <div class="card-content">
+        <h3>Produit 3</h3>
+        <p>Parfait pour les amateurs de technologie.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('toggleTheme');
+    const body = document.body;
+
+    toggle.addEventListener('click', () => {
+      body.classList.toggle('dark');
+    });
+  </script>
+
+</body>
+</html>
